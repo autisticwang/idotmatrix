@@ -4,7 +4,7 @@ import { api } from "../lib/api";
 import { EMPTY_LIST, inspect, useStore } from "../lib/store";
 import { useRecent } from "../lib/recent";
 import type { AppMeta } from "../lib/types";
-import { CATEGORY_ICON, CATEGORY_LABEL, CATEGORY_ORDER, IconTile } from "./Icon";
+import { CATEGORY_ICON, CATEGORY_ORDER, IconTile, categoryLabel } from "./Icon";
 import { Preview } from "./Library";
 
 type Row = { id: string; label: string; icon: string; tone: string; apps: AppMeta[]; chip: string };
@@ -64,7 +64,7 @@ export function AppRail() {
     if (rec.length > 1) out.push({ id: "recent", label: "Recent", icon: "rotate-ccw-clock", tone: "info", apps: rec, chip: "all" });
     for (const c of CATEGORY_ORDER) {
       const list = apps.filter((a) => a.category === c).sort(byName);
-      if (list.length) out.push({ id: c, label: CATEGORY_LABEL[c] ?? c, icon: CATEGORY_ICON[c] ?? "square", tone: c, apps: list, chip: c });
+      if (list.length) out.push({ id: c, label: categoryLabel(c), icon: CATEGORY_ICON[c] ?? "square", tone: c, apps: list, chip: c });
     }
     return out;
   }, [apps, favorites, recent]);

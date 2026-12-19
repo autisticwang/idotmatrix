@@ -11,6 +11,7 @@ import { installPaperImages } from "./lib/paperImg";
 import { installGlass } from "./lib/glass";
 import { installGlissePress } from "./lib/glissePress";
 import { installBackButton } from "./lib/android";
+import { getLocale, setLocale } from "./lib/i18n";
 import "./index.css";
 // the default page theme (Cyber grid), in the stylesheet so a first visit paints it before any script
 import "./pageTheme.default.gen.css";
@@ -19,6 +20,7 @@ import "./pageTheme.default.gen.css";
 // then light / dark / auto (likewise)
 installPageTheme();
 installTheme();
+setLocale(getLocale());
 // light mode's paper panel (html[data-panel]; lib/paper.ts) — follows the theme from here on
 installPaper();
 // Liquid Glass: clear, frosted or solid for this device (html[data-glass]), the edge lens and the specular highlight

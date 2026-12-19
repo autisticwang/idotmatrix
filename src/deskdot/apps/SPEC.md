@@ -35,6 +35,8 @@ Python file and zero frontend work.
 - **R-APP-5** Drawing never leaves the grid: primitives and text clip.
   Tests: `tests/test_gfx.py::test_primitives_clip_to_panel`, `tests/test_gfx.py::test_text_never_draws_outside_clip`.
 - **R-APP-6** Panel type is 1-bit bitmap fonts (`tiny` 5 px, `small` 7 px, `big` 10 px digits) with distinct glyphs.
+  Simplified Chinese uses the embedded 8 px CJK bitmap glyph bank; no runtime TrueType rasterisation or font-file I/O
+  is allowed.
   Tests: `tests/test_gfx.py::test_fonts_are_well_formed`, `tests/test_gfx.py::test_tiny_letters_distinct`.
 - **R-APP-7** Photos (uploads, album art) are calibrated once at import; UI colours never are.
   Tests: `tests/test_gfx.py::test_calibration_crushes_black_and_keeps_white`.

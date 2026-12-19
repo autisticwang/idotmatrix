@@ -5,7 +5,8 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { EMPTY_LIST, inspect, useStore } from "../lib/store";
 import type { AppMeta } from "../lib/types";
-import { CATEGORY_LABEL, CATEGORY_ORDER, Icon } from "./Icon";
+import { CATEGORY_ORDER, Icon, categoryLabel } from "./Icon";
+import { t } from "../lib/i18n";
 
 function hash(v: unknown): string {
   const s = JSON.stringify(v ?? {});
@@ -154,16 +155,16 @@ export function Library({ fill = false, flat = false }: {
 
   // sections: favourites first (in "All"), then each category, alphabetical inside
   const sections = useMemo(() => {
-    const match = (a: AppMeta) => !f || `${a.name} ${a.description} ${a.id} ${CATEGORY_LABEL[a.category] ?? a.category}`.toLowerCase().includes(f);
+    const match = (a: AppMeta) => !f || `${a.name} ${a.description} ${a.id} ${categoryLabel(a.category)}`.toLowerCase().includes(f);
     const byName = (a: AppMeta, b: AppMeta) => a.name.localeCompare(b.name);
     const out: { id: string; label: string; apps: AppMeta[] }[] = [];
     const favs = apps.filter((a) => favorites.includes(a.id) && match(a)).sort(byName);
-    if (category === "fav") return [{ id: "fav", label: "Favourites", apps: favs }];
-    if (category === "all" && favs.length && !f) out.push({ id: "fav", label: "Favourites", apps: favs });
+    if (category === "fav") return [{ id: "fav", label: t("library.favourites").replace("★ ", ""), apps: favs }];
+    if (category === "all" && favs.length && !f) out.push({ id: "fav", label: t("library.favourites").replace("★ ", ""), apps: favs });
     for (const c of cats) {
       if (category !== "all" && category !== c) continue;
       const l = apps.filter((a) => a.category === c && match(a)).sort(byName);
-      if (l.length) out.push({ id: c, label: CATEGORY_LABEL[c] ?? c, apps: l });
+      if (l.length) out.push({ id: c, label: categoryLabel(c), apps: l });
     }
     return out;
   }, [apps, cats, f, category, favorites]);
@@ -171,7 +172,7 @@ export function Library({ fill = false, flat = false }: {
 
   const toggleFav = (id: string) =>
     prefs({ favorites: favorites.includes(id) ? favorites.filter((x) => x !== id) : [...favorites, id] });
-  const chips: [string, string][] = [["all", "All"], ["fav", "★ Favourites"], ...cats.map((c) => [c, CATEGORY_LABEL[c] ?? c] as [string, string])];
+  const chips: [string, string][] = [["all", t("library.all")], ["fav", t("library.favourites")], ...cats.map((c) => [c, categoryLabel(c)] as [string, string])];
   const pickChip = (id: string) => {
     if (id === "casino") void openCasino(); // the Casino category is a door: it enters casino mode
     prefs({ category: id });
@@ -194,7 +195,7 @@ export function Library({ fill = false, flat = false }: {
         <div className={clsx("flex gap-2", flat ? "items-stretch" : "items-center")}>
         <label className={clsx("relative min-w-0 flex-1", flat ? "flex" : "block")}>
           <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-4" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${apps.length || ""} apps`} aria-label="Search apps"
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`${t("library.search")} ${apps.length || ""}`} aria-label={t("library.search")}
             onKeyDown={(e) => e.key === "Escape" && setQ("")}
             className={clsx("field !pl-8 !pr-8 !text-[13px]", flat ? "!h-auto" : "!h-9")} />
           {q && (
