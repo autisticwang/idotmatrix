@@ -16,6 +16,7 @@ import {
 import { Icon } from "./Icon";
 import { TAB_LENS, glisse } from "../lib/glisse";
 import { createSpring } from "../lib/glissePress";
+import { t } from "../lib/i18n";
 
 export const TABS: [MobileTab, string, string][] = [
   ["panel", "Panel", "monitor-play"],
@@ -290,13 +291,13 @@ export function TabBar() {
       <span ref={bubble} className="tabbar-bubble" aria-hidden>
         <i ref={plate} className="tabbar-bubble-fill" /><i ref={lens} className="tabbar-lens" />
       </span>
-      {TABS.map(([id, label, icon]) => (
+      {TABS.map(([id, _label, icon]) => (
         <button key={id} onClick={() => !g.current.swallowClick && pick(id)} aria-current={tab === id ? "page" : undefined} className="tabbar-btn">
           <span className="tabbar-pill">
             <Icon name={icon} size={21} duo={tab === id} strokeWidth={tab === id ? 1.9 : 1.7} />
             {id === "play" && running && <span className="led absolute right-2 top-0.5 !h-[6px] !w-[6px]" data-on="ok" />}
           </span>
-          {label}
+          {t(`tab.${id === "tune" ? "settings" : id === "play" ? "presets" : id}` as "tab.panel" | "tab.apps" | "tab.presets" | "tab.settings")}
         </button>
       ))}
     </nav>

@@ -40,6 +40,15 @@ def test_tiny_letters_distinct() -> None:
     assert not np.array_equal(t.glyph("0"), t.glyph("O"))
 
 
+def test_chinese_bitmap_glyphs() -> None:
+    from deskdot.gfx.font import cjk_glyph, is_cjk, measure
+
+    assert is_cjk("你")
+    assert cjk_glyph("你").shape == (8, 8)
+    assert cjk_glyph("你").dtype == bool
+    assert measure("你好", "tiny", spacing=1) == 17
+
+
 def test_measure_wrap_fit() -> None:
     assert measure("") == 0
     assert measure("AB") == 3 + 1 + 3

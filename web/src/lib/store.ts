@@ -23,6 +23,7 @@ export type MobileTab = "panel" | "apps" | "play" | "tune";
 type Prefs = {
   libraryWidth: number; // px
   inspectorWidth: number; // px
+  locale: "en" | "zh-CN";
   libraryView: "grid" | "list";
   cardSize: number; // library preview size, px
   favorites: string[];
@@ -33,7 +34,8 @@ type Prefs = {
   dockHeight: number; // playback dock height in px; 0 = fit its content
 };
 const DEFAULT_PREFS: Prefs = {
-  libraryWidth: 300, inspectorWidth: 340, libraryView: "grid", cardSize: 112, favorites: [], category: "all",
+  libraryWidth: 300, inspectorWidth: 340, locale: navigator.language.toLowerCase().startsWith("zh") ? "zh-CN" : "en",
+  libraryView: "grid", cardSize: 112, favorites: [], category: "all",
   shuffle: false, queueOpen: false, lastGame: "", dockHeight: 0,
 };
 export const LIBRARY_MAX = 460;
@@ -116,7 +118,7 @@ export const useStore = create<Store>((set, get) => ({
     set(p);
     const s = get();
     const keep: Prefs = {
-      libraryWidth: s.libraryWidth, inspectorWidth: s.inspectorWidth, libraryView: s.libraryView,
+      libraryWidth: s.libraryWidth, inspectorWidth: s.inspectorWidth, locale: s.locale, libraryView: s.libraryView,
       cardSize: s.cardSize, favorites: s.favorites, category: s.category, shuffle: s.shuffle, queueOpen: s.queueOpen,
       lastGame: s.lastGame, dockHeight: s.dockHeight,
     };

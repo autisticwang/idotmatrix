@@ -19,6 +19,7 @@ import { IconTile } from "./Icon";
 import { inAndroidApp } from "../lib/android";
 import { UpdatePill } from "./Updates";
 import { glisse } from "../lib/glisse";
+import { t } from "../lib/i18n";
 
 /** The DeskDot logo, centred in the header: LEDs that build and strike like neon (components/NeonMark). */
 function Wordmark() {
@@ -151,7 +152,7 @@ function QuickSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const android = inAndroidApp();
   const go = (fn: () => void) => () => { onClose(); fn(); };
   return (
-    <Sheet open={open} onClose={onClose} title="Quick controls">
+    <Sheet open={open} onClose={onClose} title={t("quick.controls")}>
       <div className="space-y-3">
         <section className="qs-card">
           <div className="flex items-center gap-3">
@@ -170,7 +171,7 @@ function QuickSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
           </label>
           <div className="mt-3 flex items-center gap-3 border-t border-line pt-3">
             <span className="min-w-0 flex-1">
-              <span className="block text-[13.5px] font-[560]">Panel power</span>
+              <span className="block text-[13.5px] font-[560]">{t("quick.power")}</span>
               <span className="block text-[11.5px] text-ink-3">Lift the guard, then press the red button</span>
             </span>
             <SafetySwitch />
@@ -191,11 +192,11 @@ function QuickSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
           </div>
         </section>
         <div className={android ? "grid grid-cols-4 gap-2" : "grid grid-cols-3 gap-2"}>
-          <button className="qs-tile" onClick={go(() => set({ palette: true }))}><IconTile name="search" tone="info" size={34} />Find</button>
-          <button className="qs-tile" onClick={go(() => set({ notifyOpen: true }))}><IconTile name="bell-ring" tone="creative" size={34} />Message</button>
-          <button className="qs-tile" onClick={go(() => openSettings("display"))}><IconTile name="settings-2" tone="neutral" size={34} />Settings</button>
+          <button className="qs-tile" onClick={go(() => set({ palette: true }))}><IconTile name="search" tone="info" size={34} />{t("quick.find")}</button>
+          <button className="qs-tile" onClick={go(() => set({ notifyOpen: true }))}><IconTile name="bell-ring" tone="creative" size={34} />{t("quick.message")}</button>
+          <button className="qs-tile" onClick={go(() => openSettings("display"))}><IconTile name="settings-2" tone="neutral" size={34} />{t("quick.settings")}</button>
           {android && (
-            <button className="qs-tile" onClick={go(() => openSettings("appicon" as SettingsTab))}><IconTile name="smartphone" tone="gold" size={34} />App icon</button>
+            <button className="qs-tile" onClick={go(() => openSettings("appicon" as SettingsTab))}><IconTile name="smartphone" tone="gold" size={34} />{t("quick.appIcon")}</button>
           )}
         </div>
       </div>

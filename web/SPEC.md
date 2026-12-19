@@ -90,6 +90,10 @@ inspector, library, playlist, play mode, casino mode and settings. It renders en
   lens. The desktop studio keeps its keys and rails. Scrolling under the new glass measured the same as before
   (Apps tab, 390 × 844, headless Chromium on the dev PC: 38–41 fps before, 39–43 after). Tests:
   `tests/js/glisse_press.test.mjs` (the press target, the rubber band, the spring); the look is checked by hand.
+- **R-STU-16** Simplified Chinese: the studio keeps a persisted `deskdot.locale` preference (`en` or `zh-CN`), defaults
+  to the browser language, applies Chinese system-font fallbacks, and localises the main navigation, category, library,
+  quick-control and language-setting surfaces. Engine-supplied app and setting titles remain schema data. Test:
+  `tests/js/locale.test.mjs`.
 
 ## Invariants
 
@@ -107,7 +111,7 @@ inspector, library, playlist, play mode, casino mode and settings. It renders en
 ## Interfaces
 
 Consumes the HTTP API and `WS /ws` ([engine spec](../src/deskdot/engine/SPEC.md)); `localStorage` keys
-`deskdot.theme`, `deskdot.pageTheme`, `deskdot.pageThemeCss`; `window.DeskDotAndroid` bridge
+`deskdot.theme`, `deskdot.pageTheme`, `deskdot.pageThemeCss`, `deskdot.locale`; `window.DeskDotAndroid` bridge
 ([android spec](../android/SPEC.md)); deep links (`#connection`, docs/LAUNCHERS.md).
 
 ## Open questions

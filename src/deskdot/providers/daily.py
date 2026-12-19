@@ -97,13 +97,15 @@ TINY_CHARS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:;!?'\"-+=_/\\%*$#()[]<
 
 def clean_text(raw: Any, limit: int = 400) -> str:
     """Anything → one upper-case line the bitmap fonts can draw (accents folded, HTML decoded, junk dropped)."""
+    from ..gfx.font import is_cjk
+
     s = html.unescape(str(raw or ""))
     s = re.sub(r"<[^>]+>", "", s)
     s = "".join(_REPLACE.get(ch, ch) for ch in s)
     s = unicodedata.normalize("NFKD", s)
     s = "".join(ch for ch in s if not unicodedata.combining(ch))
     s = s.upper()
-    s = "".join(ch if ch in TINY_CHARS else (" " if ch.isspace() else "") for ch in s)
+    s = "".join(ch if ch in TINY_CHARS or is_cjk(ch) else (" " if ch.isspace() else "") for ch in s)
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"\s+([.,:;!?])", r"\1", s)
     return s[:limit].rstrip()

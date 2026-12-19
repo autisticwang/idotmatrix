@@ -1,4 +1,5 @@
 import { icons, type LucideProps } from "lucide-react";
+import { getLocale } from "../lib/i18n";
 
 const pascal = (s: string) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
 
@@ -50,6 +51,15 @@ export const CATEGORY_LABEL: Record<string, string> = {
   casino: "Casino",
   device: "Panel",
 };
+
+export function categoryLabel(category: string): string {
+  if (getLocale() !== "zh-CN") return CATEGORY_LABEL[category] ?? category;
+  const zh: Record<string, string> = {
+    time: "时间", data: "实时数据", media: "媒体", creative: "创作", ambient: "氛围",
+    productivity: "专注与代理", pets: "宠物与角色", games: "游戏", casino: "赌场", device: "面板",
+  };
+  return zh[category] ?? category;
+}
 
 /** One icon per category (row headers, chips). */
 export const CATEGORY_ICON: Record<string, string> = {

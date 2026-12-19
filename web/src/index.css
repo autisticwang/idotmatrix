@@ -32,9 +32,9 @@
  * A subtree that must stay dark in both themes (LED hardware, 3D scenes, Play mode's stage) gets `.theme-dark`.
  */
 @theme {
-  --font-display: "Bricolage Grotesque Variable", "Segoe UI Variable Display", sans-serif;
-  --font-mono: "Martian Mono", "Cascadia Mono", ui-monospace, monospace;
-  --font-sans: "Bricolage Grotesque Variable", "Segoe UI Variable Text", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Segoe UI Variable Display", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
+  --font-mono: "Martian Mono", "Cascadia Mono", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", ui-monospace, monospace;
+  --font-sans: "Bricolage Grotesque Variable", "Segoe UI Variable Text", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
 
   /* ---- DARK (default) ---- */
   --color-chassis-0: #08080a;   /* page, inset wells (fields, segmented controls) */

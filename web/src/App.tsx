@@ -27,6 +27,7 @@ import { startFlyPolling, useFlyView } from "./lib/fly";
 import { flyPlayingNow, toggleFly } from "./lib/flyControl";
 import { useCasinoView } from "./components/casino/state";
 import { usePhone } from "./lib/useMedia";
+import { t } from "./lib/i18n";
 
 function useShortcuts() {
   useEffect(() => {
@@ -139,7 +140,7 @@ function MiniPreview() {
     <button onClick={() => set({ mobileTab: "panel" })} className="mini-now" aria-label={`Now showing ${meta?.name ?? "nothing"} — back to the panel`}>
       <span className={`led-well overflow-hidden rounded-[5px] bg-black transition-opacity ${power ? "" : "opacity-20"}`}><LedPanel size={40} glow={false} /></span>
       <span className="min-w-0 flex-1">
-        <span className="engrave block !text-[7.5px] !text-ink-3">Now showing</span>
+        <span className="engrave block !text-[7.5px] !text-ink-3">{t("library.nowShowing")}</span>
         <span className="block truncate text-[14px] font-[620]">{meta?.name ?? "—"}</span>
       </span>
       <Icon name="maximize-2" size={14} className="text-ink-3" />

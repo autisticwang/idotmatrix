@@ -21,6 +21,8 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from .cjk import CJK_GLYPH_HEX
+
 if TYPE_CHECKING:
     from .color import RGB
     from .frame import Frame
@@ -189,6 +191,28 @@ FONTS: dict[str, Font] = {
 }
 
 
+def is_cjk(ch: str) -> bool:
+    """Whether a character belongs in the embedded 8 px CJK bitmap bank."""
+    return len(ch) == 1 and (
+        "\u2e80" <= ch <= "\ua4cf"
+        or "\uac00" <= ch <= "\ud7ff"
+        or "\uf900" <= ch <= "\uffef"
+        or "\U00020000" <= ch <= "\U000323af"
+    )
+
+
+def cjk_glyph(ch: str) -> np.ndarray:
+    """Return a 1-bit 8×8 glyph for Chinese/Japanese/Korean text."""
+    encoded = CJK_GLYPH_HEX.get(ch)
+    if encoded is None:
+        encoded = "5555aaaa5555aaaa"  # boxed fallback
+    value = int(encoded, 16)
+    rows = np.zeros((8, 8), dtype=bool)
+    for i in range(64):
+        rows[i // 8, i % 8] = bool(value & (1 << (63 - i)))
+    return rows
+
+
 def get_font(name: str) -> Font:
     try:
         return FONTS[name]
@@ -201,7 +225,8 @@ def measure(text: str, font: str = "tiny", spacing: int = 1) -> int:
     if not text:
         return 0
     f = get_font(font)
-    return sum(f.glyph(ch).shape[1] for ch in text) + spacing * (len(text) - 1)
+    widths = [cjk_glyph(ch).shape[1] if is_cjk(ch) else f.glyph(ch).shape[1] for ch in text]
+    return sum(widths) + spacing * (len(text) - 1)
 
 
 def draw_text(
@@ -221,7 +246,7 @@ def draw_text(
     px = frame.px
     cur = x
     for ch in text:
-        g = f.glyph(ch)
+        g = cjk_glyph(ch) if is_cjk(ch) else f.glyph(ch)
         gh, gw = g.shape
         if cur > cx1:
             break

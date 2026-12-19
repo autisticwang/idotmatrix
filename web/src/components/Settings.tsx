@@ -20,6 +20,7 @@ import { Picker } from "./Picker";
 import { AppIconPicker } from "./AppIconPicker";
 import { inAndroidApp } from "../lib/android";
 import { UpdatesBlock } from "./Updates";
+import { setLocale, t } from "../lib/i18n";
 
 type St = EngineState;
 
@@ -112,9 +113,17 @@ function Advanced({ label, children }: { label: string; children: React.ReactNod
 function DisplayBasics({ st }: { st: St }) {
   const s = st.settings;
   const night = s.display.night;
+  const locale = useStore((state) => state.locale);
+  const prefs = useStore((state) => state.prefs);
   return (
     <Block id="display-basics" title="Display" icon="sun">
       <div className="divide-y divide-line">
+        <Row label={t("settings.language")} hint={t("settings.languageHint")}>
+          <div className="seg flex">
+            <button className={locale === "en" ? "!bg-chassis-4" : ""} onClick={() => { setLocale("en"); prefs({ locale: "en" }); }}>English</button>
+            <button className={locale === "zh-CN" ? "!bg-chassis-4" : ""} onClick={() => { setLocale("zh-CN"); prefs({ locale: "zh-CN" }); }}>中文</button>
+          </div>
+        </Row>
         <Row label="Brightness" hint="Also on the top bar.">
           <Slider value={s.brightness} min={5} max={100} unit="%" onCommit={(v) => api.settings({ brightness: v })} />
         </Row>
